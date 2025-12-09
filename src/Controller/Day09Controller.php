@@ -3,7 +3,6 @@
 namespace App\Controller;
 
 use App\Entity\Coordinate;
-use App\Entity\Grid;
 use App\Entity\Square;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -53,25 +52,26 @@ class Day09Controller extends AbstractController
 //            echo nl2br("\n Square $square \n");
             if ($square->area() < $return)
             {
-//                echo " too small";
+//                echo nl2br(" too small \n");
                 continue;
             }
 
             for ($a = 0; $a < count($redTiles); $a++) {
                 $redTile1 = $redTiles[$a];
                 $redTile2 = $redTiles[($a + 1) % count($redTiles)];
-//                echo nl2br("$redTile1 - $redTile2\n");
+                //Denotes an edge in the perimeter
                 $otherSquare = new Square($redTile1, $redTile2);
+//                echo nl2br("$otherSquare \n");
 
-                if ($square->collidesWith($otherSquare))
+                //If and only if the inside of the square does not intersect with any perimeter, it is contained within it.
+                if ($square->intersects($otherSquare))
                 {
-//                    echo nl2br("Collides with $otherSquare\n");
+//                    echo nl2br("Has intersection with $otherSquare\n");
                     continue 2;
                 }
             }
 
-
-//            echo" JOOO";
+//            echo nl2br("MAX AREA: " . $square->area() . "\n");
             $return = $square->area();
         }
         return $return;

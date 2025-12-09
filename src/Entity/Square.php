@@ -9,7 +9,7 @@ class Square
     public Coordinate $bottomRight;
     public Coordinate $bottomLeft;
 
-    public function __construct(private Coordinate $first, private Coordinate $second) {
+    public function __construct(Coordinate $first, Coordinate $second) {
         $minX = min($first->x, $second->x);
         $maxX = max($first->x, $second->x);
         $minY = min($first->y, $second->y);
@@ -49,15 +49,11 @@ class Square
         return $this->width() * $this->height();
     }
 
-    public function collidesWith(self $other): bool {
+    public function intersects(self $other): bool {
         $aIsToTheRightOfB = $this->getLeft() >= $other->getRight();
-//        if ($aIsToTheRightOfB) echo nl2br("$this is to the right of $other \n");
         $aIsToTheLeftOfB = $this->getRight() <= $other->getLeft();
-//        if ($aIsToTheLeftOfB) echo nl2br("$this is to the left of $other \n");
         $aIsAboveB = $this->getBottom() <= $other->getTop();
-//        if($aIsAboveB) echo nl2br("$this is above $other \n");
         $aIsBelowB = $this->getTop() >= $other->getBottom();
-//        if($aIsBelowB) echo nl2br("$this is below $other \n");
 
         return !($aIsToTheRightOfB
             || $aIsToTheLeftOfB
@@ -66,6 +62,6 @@ class Square
     }
 
     public function __toString() {
-        return "[$this->first | $this->second]";
+        return "[$this->topLeft | $this->bottomRight]";
     }
 }
