@@ -38,7 +38,7 @@ class Day06Controller extends AbstractController
     }
 
     private static function part01(string $fileName): int {
-        $grid = new Grid($fileName);
+        $grid = Grid::fromFile($fileName);
         $count = 0;
         echo nl2br("\n cols: $grid->cols, rows: $grid->rows \n");
 

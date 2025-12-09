@@ -36,7 +36,7 @@ class Day07Controller extends AbstractController
     }
 
     private static function part01(string $fileName): int {
-        $grid = new Grid($fileName);
+        $grid = Grid::fromFile($fileName);
 
         $start = $grid->find("S");
 
@@ -44,7 +44,7 @@ class Day07Controller extends AbstractController
     }
 
     private static function part02(string $fileName): int {
-        $grid = new Grid($fileName);
+        $grid = Grid::fromFile($fileName);
         $start = $grid->find("S");
 
         return self::traverse_p2($grid, $start);

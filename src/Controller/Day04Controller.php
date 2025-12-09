@@ -35,14 +35,14 @@ class Day04Controller extends AbstractController
     }
 
     private function part01(string $fileName): int {
-        $grid = new Grid($fileName);
+        $grid = Grid::fromFile($fileName);
 
         return from($grid->getCoords())
             -> count(fn($c) => $this->isAccessible($c, $grid));
     }
 
     private function part02(string $fileName): int {
-        $grid = new Grid($fileName);
+        $grid = Grid::fromFile($fileName);
         $count = 0;
 
         do {

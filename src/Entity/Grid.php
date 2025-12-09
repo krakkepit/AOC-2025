@@ -10,13 +10,15 @@ final class Grid
     private array $grid = [];
     public int $rows;
     public int $cols;
-    function __construct(string $fileName) {
+
+    static function fromFile(string $fileName): Grid {
         $file = @file($fileName);
         if (empty($file)) {
             throw new InvalidArgumentException("Grid input is empty");
         }
 
-        $this->rows = 0;
+        $grid = [];
+        $rows = 0;
 
         $y = 0;
 
@@ -29,16 +31,46 @@ final class Grid
                 $coordinate = new Coordinate($x, $y);
                 if ($char != "\n" && $char != " " && $char != "")
                 {
-                    $this-> set($coordinate, $char);
+                    $grid[$coordinate->x][$coordinate->y] = $char;
                     $x++;
                 }
             }
-            if ($x > $this->rows)
-                $this->rows = $x;
+            if ($x > $rows)
+                $rows = $x;
             $y++;
         }
 
-        $this->cols = $y;
+        $cols = $y;
+
+        return new Grid($grid, $rows, $cols);
+    }
+
+    static function empty(int $rows, int $cols, string $value = '.'): Grid {
+        $grid = [];
+        for ($y = 0; $y < $cols; $y++) {
+            for ($x = 0; $x < $rows; $x++) {
+                $grid[$x][$y] = $value;
+            }
+        }
+
+        return new Grid($grid, $rows, $cols);
+    }
+
+    function __construct(array $grid, int $rows, int $cols) {
+        $this->grid = $grid;
+        $this->rows = $rows;
+        $this->cols = $cols;
+    }
+
+    /**
+     * @param array<Coordinate> $coordinates
+     * @param string $value
+     * @return void
+     */
+    public function fill(array $coordinates, string $value = '#'): void {
+        foreach ($coordinates as $coordinate) {
+            $this->set($coordinate, $value);
+        }
     }
 
     public function getCoords(): array {
