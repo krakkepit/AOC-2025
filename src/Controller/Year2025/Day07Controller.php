@@ -44,13 +44,13 @@ class Day07Controller extends PuzzleController
 
     private static function traverse_p2(Grid $grid, Coordinate $coordinate): int {
         $cols = [];
-        $paths = array_fill(0, $grid->cols, 0);
+        $paths = array_fill(0, $grid->width, 0);
         $x = $coordinate->x;
 
         $paths[$x] = 1;
         $cols[] = $x;
 
-        for ($r = 0; $r < $grid->rows; $r++) {
+        for ($r = 0; $r < $grid->height; $r++) {
             $newCols = [];
             foreach ($cols as $c) {
                 $f = $paths[$c];

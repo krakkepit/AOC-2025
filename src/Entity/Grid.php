@@ -8,8 +8,8 @@ use YaLinqo\Enumerable;
 final class Grid
 {
     private array $grid = [];
-    public int $rows;
-    public int $cols;
+    public int $height;
+    public int $width;
 
     static function fromFile(string $fileName): Grid {
         $file = @file($fileName);
@@ -18,7 +18,7 @@ final class Grid
         }
 
         $grid = [];
-        $rows = 0;
+        $width = 0;
 
         $y = 0;
 
@@ -26,6 +26,7 @@ final class Grid
             ? fn($l) => explode(" ", $l)
             : fn($l) => str_split($l);
         foreach($file as $line) {
+            $line = rtrim($line, "\r\n");
             $x = 0;
             foreach ($func($line) as $char) {
                 $coordinate = new Coordinate($x, $y);
@@ -35,31 +36,31 @@ final class Grid
                     $x++;
                 }
             }
-            if ($x > $rows)
-                $rows = $x;
+            if ($x > $width)
+                $width = $x;
             $y++;
         }
 
-        $cols = $y;
+        $height = $y;
 
-        return new Grid($grid, $rows, $cols);
+        return new Grid($grid, $width, $height);
     }
 
-    static function empty(int $rows, int $cols, string $value = '.'): Grid {
+    static function empty(int $width, int $height, string $value = '.'): Grid {
         $grid = [];
-        for ($y = 0; $y < $cols; $y++) {
-            for ($x = 0; $x < $rows; $x++) {
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
                 $grid[$x][$y] = $value;
             }
         }
 
-        return new Grid($grid, $rows, $cols);
+        return new Grid($grid, $width, $height);
     }
 
-    function __construct(array $grid, int $rows, int $cols) {
+    function __construct(array $grid, int $width, int $height) {
         $this->grid = $grid;
-        $this->rows = $rows;
-        $this->cols = $cols;
+        $this->height = $height;
+        $this->width = $width;
     }
 
     /**
@@ -73,11 +74,22 @@ final class Grid
         }
     }
 
-    public function getCoords(): array {
+    /**
+     * All coordinates, row by row. With $filter only the coordinates for which it returns true.
+     *
+     * Example: $grid->getCoords(fn(Coordinate $c, string $value) => $value === '#')
+     *
+     * @param (callable(Coordinate, string): bool)|null $filter receives the coordinate and its value
+     * @return array<Coordinate>
+     */
+    public function getCoords(?callable $filter = null): array {
         $arr = [];
-        for($j = 0; $j < $this->cols; $j++) {
-            for($i = 0; $i < $this->rows; $i++) {
-                $arr[] = new Coordinate($i, $j);
+        for($j = 0; $j < $this->height; $j++) {
+            for($i = 0; $i < $this->width; $i++) {
+                $coordinate = new Coordinate($i, $j);
+                if ($filter === null || $filter($coordinate, $this->get($coordinate))) {
+                    $arr[] = $coordinate;
+                }
             }
         }
 
@@ -108,8 +120,8 @@ final class Grid
     }
 
     public function isOnGrid(Coordinate $coordinate): bool {
-        return $coordinate->x >= 0 && $coordinate->x < $this->rows
-            && $coordinate->y >= 0 && $coordinate->y < $this->cols;
+        return $coordinate->x >= 0 && $coordinate->x < $this->width
+            && $coordinate->y >= 0 && $coordinate->y < $this->height;
     }
 
     /**
