@@ -1,19 +1,20 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Year2025;
 
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
 use function Webmozart\Assert\Tests\StaticAnalysis\startsWith;
 
+#[Route('/2025')]
 class Day03Controller extends AbstractController
 {
     #[Route('/days/03/tests/01')]
     public function show_part01(): Response
     {
-        $example = $this->part01("day03_example.txt");
-        $test = $this->part01("day03_test.txt");
+        $example = $this->part01("2025/day03_example.txt");
+        $test = $this->part01("2025/day03_test.txt");
 //        $test = 0;
         return $this->render('example_and_test.html.twig', [
             'example' => $example,
@@ -24,8 +25,8 @@ class Day03Controller extends AbstractController
     #[Route('/days/03/tests/02')]
     public function show_part02(): Response
     {
-        $example = $this->part02("day03_example.txt");
-        $test = $this->part02("day03_test.txt");
+        $example = $this->part02("2025/day03_example.txt");
+        $test = $this->part02("2025/day03_test.txt");
 
         return $this->render('example_and_test.html.twig', [
             'example' => $example,

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Year2025;
 
 use App\Entity\Coordinate3D;
 use App\Entity\Pair;
@@ -8,13 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/2025')]
 class Day08Controller extends AbstractController
 {
     #[Route('/days/08/tests/01')]
     public function show_part01(): Response
     {
-        $example = self::execute("day08_example.txt", 10);
-        $test = self::execute("day08_test.txt", 1000);
+        $example = self::execute("2025/day08_example.txt", 10);
+        $test = self::execute("2025/day08_test.txt", 1000);
 
         return $this->render('example_and_test.html.twig', [
             'example' => $example,
@@ -25,8 +26,8 @@ class Day08Controller extends AbstractController
     #[Route('/days/08/tests/02')]
     public function show_part02(): Response
     {
-        $example = self::execute("day08_example.txt");
-        $test = self::execute("day08_test.txt");
+        $example = self::execute("2025/day08_example.txt");
+        $test = self::execute("2025/day08_test.txt");
 
         return $this->render('example_and_test.html.twig', [
             'example' => $example,
