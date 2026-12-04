@@ -4,39 +4,13 @@ namespace App\Controller\Year2025;
 
 use App\Entity\Coordinate;
 use App\Entity\Square;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Controller\PuzzleController;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/2025')]
-class Day10Controller extends AbstractController
+#[Route('/2025/days/10')]
+class Day10Controller extends PuzzleController
 {
-    #[Route('/days/10/tests/01')]
-    public function show_part01(): Response
-    {
-        $example = self::part01("2025/day10_example.txt");
-        $test = self::part01("2025/day10_test.txt");
-//        $test = 0;
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    #[Route('/days/10/tests/02')]
-    public function show_part02(): Response
-    {
-        $example = self::part02("2025/day10_example.txt");
-        $test = self::part02("2025/day10_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    private static function part01(string $fileName): int {
+    protected function part01(string $fileName): int {
         $file = @file($fileName);
 
         $return = 0;
@@ -67,7 +41,7 @@ class Day10Controller extends AbstractController
         return min($whenPicking, $whenNotPicking);
     }
 
-    private static function part02(string $fileName): int {
+    protected function part02(string $fileName): int {
         $return = 0;
         return $return;
     }

@@ -2,46 +2,21 @@
 
 namespace App\Controller\Year2025;
 
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Controller\PuzzleController;
 use Symfony\Component\Routing\Attribute\Route;
 use function Webmozart\Assert\Tests\StaticAnalysis\startsWith;
 
-#[Route('/2025')]
-class Day03Controller extends AbstractController
+#[Route('/2025/days/03')]
+class Day03Controller extends PuzzleController
 {
-    #[Route('/days/03/tests/01')]
-    public function show_part01(): Response
-    {
-        $example = $this->part01("2025/day03_example.txt");
-        $test = $this->part01("2025/day03_test.txt");
-//        $test = 0;
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    #[Route('/days/03/tests/02')]
-    public function show_part02(): Response
-    {
-        $example = $this->part02("2025/day03_example.txt");
-        $test = $this->part02("2025/day03_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    private function part01(string $fileName): int {
+    protected function part01(string $fileName): int {
         $file = @file($fileName);
 
         return from($file)
             -> sum(fn($line) => $this->solve($line, 2));
     }
 
-    private function part02(string $fileName): int {
+    protected function part02(string $fileName): int {
         $file = @file($fileName);
 
         return from($file)
