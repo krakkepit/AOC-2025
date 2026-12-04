@@ -11,22 +11,20 @@ class Day04Controller extends PuzzleController
     protected function part01(string $fileName): int {
         $barcodes = $this->lines($fileName);
 
-        return array_sum(array_map(fn($barcode) => $this->period($barcode), $barcodes));
+        return array_sum(array_map(fn($barcode) => $this->minPeriodLength($barcode), $barcodes));
     }
 
     protected function part02(string $fileName): int {
         $barcodes = $this->lines($fileName);
         $barcode = implode($barcodes);
-        return $this->period($barcode);
+        return $this->minPeriodLength($barcode);
     }
 
-    private function period(string $barcode) {
+    private function minPeriodLength(string $barcode) {
         $known = $this->knownColors($barcode);
-        $period = 1;
-
-        while ($period < strlen($barcode)) {
-            if ($this->fits($known, $period)) return $period;
-            $period++;
+        
+        for ($period = 1; $period < strlen($barcode); $period++) {
+            if ($this->hasRecurringString($known, $period)) break;
         }
 
         return $period;
@@ -50,7 +48,7 @@ class Day04Controller extends PuzzleController
     /**
      * @param array<array{int, string}> $known
      */
-    private function fits(array $known, int $period): bool {
+    private function hasRecurringString(array $known, int $period): bool {
         // $slots[$i] = de kleur op instructie $i, '?' zolang nog niet bepaald.
         $slots = str_repeat('?', $period);
 
