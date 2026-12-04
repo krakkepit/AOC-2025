@@ -67,6 +67,6 @@ class Day07Controller extends PuzzleController
             $cols = $newCols;
         }
 
-        return from($paths)->sum();
+        return (int)from($paths)->sum();
     }
 }
