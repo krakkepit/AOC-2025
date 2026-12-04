@@ -1,0 +1,3 @@
+- Do not hand-edit `composer.lock`; change dependencies through Composer instead.
+- Add new entries to `importmap.php` with the `importmap:require` command.
+- Use `form.requestSubmit()` to trigger the submit event; `form.submit()` does not trigger it.
