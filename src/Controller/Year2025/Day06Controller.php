@@ -6,39 +6,13 @@ use App\Entity\Grid;
 use App\Entity\Coordinate;
 use App\Entity\Range;
 use App\Entity\Ranges;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Controller\PuzzleController;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/2025')]
-class Day06Controller extends AbstractController
+#[Route('/2025/days/06')]
+class Day06Controller extends PuzzleController
 {
-    #[Route('/days/06/tests/01')]
-    public function show_part01(): Response
-    {
-        $example = $this->part01("2025/day06_example.txt");
-        $test = $this->part01("2025/day06_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    #[Route('/days/06/tests/02')]
-    public function show_part02(): Response
-    {
-        $example = $this->part02("2025/day06_example.txt");
-        $test = $this->part02("2025/day06_test.txt");
-//        $test = 0;
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    private static function part01(string $fileName): int {
+    protected function part01(string $fileName): int {
         $grid = Grid::fromFile($fileName);
         $count = 0;
         echo nl2br("\n cols: $grid->cols, rows: $grid->rows \n");
@@ -74,7 +48,7 @@ class Day06Controller extends AbstractController
         return $count;
     }
 
-    private static function part02(string $fileName): int {
+    protected function part02(string $fileName): int {
         $file = @file($fileName);
         $numbers = array_slice($file, 0, count($file) - 1);
         $operators = from($file)->last();

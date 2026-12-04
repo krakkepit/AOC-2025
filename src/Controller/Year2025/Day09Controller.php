@@ -4,38 +4,13 @@ namespace App\Controller\Year2025;
 
 use App\Entity\Coordinate;
 use App\Entity\Square;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Controller\PuzzleController;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/2025')]
-class Day09Controller extends AbstractController
+#[Route('/2025/days/09')]
+class Day09Controller extends PuzzleController
 {
-    #[Route('/days/09/tests/01')]
-    public function show_part01(): Response
-    {
-        $example = self::part01("2025/day09_example.txt");
-        $test = self::part01("2025/day09_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    #[Route('/days/09/tests/02')]
-    public function show_part02(): Response
-    {
-        $example = self::part02("2025/day09_example.txt");
-        $test = self::part02("2025/day09_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    private static function part01(string $fileName): int {
+    protected function part01(string $fileName): int {
         $coordinates = iterator_to_array(self::parseCoordinates($fileName));
 
         return
@@ -43,7 +18,7 @@ class Day09Controller extends AbstractController
                 ->max(fn($square) => $square->area());
     }
 
-    private static function part02(string $fileName): int {
+    protected function part02(string $fileName): int {
         $redTiles = iterator_to_array(self::parseCoordinates($fileName));
 
         $squares = self::squares($redTiles);

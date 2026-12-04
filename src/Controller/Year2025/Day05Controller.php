@@ -6,38 +6,13 @@ use App\Entity\Grid;
 use App\Entity\Coordinate;
 use App\Entity\Range;
 use App\Entity\Ranges;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Controller\PuzzleController;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/2025')]
-class Day05Controller extends AbstractController
+#[Route('/2025/days/05')]
+class Day05Controller extends PuzzleController
 {
-    #[Route('/days/05/tests/01')]
-    public function show_part01(): Response
-    {
-        $example = $this->part01("2025/day05_example.txt");
-        $test = $this->part01("2025/day05_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    #[Route('/days/05/tests/02')]
-    public function show_part02(): Response
-    {
-        $example = $this->part02("2025/day05_example.txt");
-        $test = $this->part02("2025/day05_test.txt");
-
-        return $this->render('example_and_test.html.twig', [
-            'example' => $example,
-            'test' => $test
-        ]);
-    }
-
-    private static function part01(string $fileName): int {
+    protected function part01(string $fileName): int {
         $file = @file($fileName);
 
         $freshIds = self::freshIds($file);
@@ -53,7 +28,7 @@ class Day05Controller extends AbstractController
         return $count;
     }
 
-    private static function part02(string $fileName): int {
+    protected function part02(string $fileName): int {
         $file = @file($fileName);
 
         $freshIds = self::freshIds($file);
