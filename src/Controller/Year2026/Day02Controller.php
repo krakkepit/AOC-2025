@@ -53,6 +53,9 @@ class Day02Controller extends AbstractController
     }
 
     private function part02(string $fileName): int {
-        return 0;
+        $file = @file($fileName);
+
+        $line = trim($file[0]);
+        return strlen($line) * 6 - 5;
     }
 }
