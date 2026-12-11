@@ -36,6 +36,13 @@ final class Coordinate
         };
     }
 
+    /**
+     * Een nieuwe Coordinate, verschoven met $vector. Deze Coordinate zelf verandert niet.
+     */
+    function Move(Vector $vector): Coordinate {
+        return new Coordinate($this->x + $vector->dx, $this->y + $vector->dy);
+    }
+
     function __toString(): string
     {
         return "[$this->x, $this->y]";
